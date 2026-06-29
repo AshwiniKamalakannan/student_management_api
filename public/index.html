@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AcademiaHub Portal</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <i class="fa-solid fa-graduation-cap logo-icon"></i>
+        <h1>AcademiaHub <span>Portal</span></h1>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary" id="theme-toggle" title="Toggle Theme" style="padding: 0.625rem; width: 42px; height: 42px; border-radius: 8px;">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="btn btn-primary" id="add-student-btn">
+          <i class="fa-solid fa-plus"></i> Add Student
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="app-main">
+      <!-- Search & Filters Bar -->
+      <section class="filters-section card">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search by name, email, or roll number...">
+        </div>
+        
+        <div class="filters">
+          <div class="filter-group">
+            <label for="filter-grade">Grade:</label>
+            <select id="filter-grade">
+              <option value="">All Grades</option>
+              <option value="9th Grade">9th Grade</option>
+              <option value="10th Grade">10th Grade</option>
+              <option value="11th Grade">11th Grade</option>
+              <option value="12th Grade">12th Grade</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-status">Status:</label>
+            <select id="filter-status">
+              <option value="">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Suspended">Suspended</option>
+              <option value="Graduated">Graduated</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Students Table -->
+      <section class="students-section card">
+        <div class="table-header">
+          <h2>Student Records</h2>
+          <span class="student-count" id="total-count">Showing 0 students</span>
+        </div>
+        
+        <div class="table-container">
+          <table class="students-table">
+            <thead>
+              <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Grade</th>
+                <th>Courses</th>
+                <th>Status</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="students-list">
+              <!-- Dynamically populated -->
+              <tr>
+                <td colspan="8" class="text-center loading-spinner">
+                  <i class="fa-solid fa-spinner fa-spin"></i> Loading records...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination-controls">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Form Modal (Add / Edit Student) -->
+  <div class="modal" id="student-modal">
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Student Record</h3>
+        <button class="close-btn" id="close-modal-btn">&times;</button>
+      </div>
+      <form id="student-form">
+        <input type="hidden" id="student-id">
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name <span class="required">*</span></label>
+            <input type="text" id="firstName" required placeholder="e.g. John">
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name <span class="required">*</span></label>
+            <input type="text" id="lastName" required placeholder="e.g. Doe">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input type="email" id="email" required placeholder="e.g. john.doe@example.com">
+          </div>
+          <div class="form-group">
+            <label for="rollNumber">Roll Number <span class="required">*</span></label>
+            <input type="text" id="rollNumber" required placeholder="e.g. S1001">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="age">Age <span class="required">*</span></label>
+            <input type="number" id="age" min="5" required placeholder="e.g. 15">
+          </div>
+          <div class="form-group">
+            <label for="grade">Grade / Class <span class="required">*</span></label>
+            <input type="text" id="grade" required placeholder="e.g. 10th Grade">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="status">Enrollment Status</label>
+            <select id="status">
+              <option value="Active">Active</option>
+              <option value="Suspended">Suspended</option>
+              <option value="Graduated">Graduated</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="courses">Courses (comma separated)</label>
+            <input type="text" id="courses" placeholder="e.g. Mathematics, Physics, Art">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-student-btn">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check toast-icon"></i>
+    <span class="toast-message">Record saved successfully!</span>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
